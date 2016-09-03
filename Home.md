@@ -34,8 +34,8 @@ Example for presenting `UITableViewCell` with `Model` by a `Presenter`
 
 You'll need to add the following object:
 - **Model** - can be a struct or a class, of any type
-- **Presenter** - inherits from `AWBasePresenter<[YOUR MODEL TYPE]>`
-- **Cell** - inherits from AWBasicCell<SomeCellPresenter>
+- **Presenter** - inherits from `ACBasePresenter<[YOUR MODEL TYPE]>`
+- **Cell** - inherits from ACBasicCell<SomeCellPresenter>
 - **xib** - the nib of your custom class, set the name and the reuse identifier as your cell name 
 
 ### The Model
@@ -47,23 +47,23 @@ struct SomeModel {
 
 ### The Presenter
 
-Create a presenter for the cell, subclass of `AWBasePresenter`, with a generic type as your model. In this case - `SomeModel`.
+Create a presenter for the cell, subclass of `ACBasePresenter`, with a generic type as your model. In this case - `SomeModel`.
 
 The presenter is the only one that will know about the model, and will give the cell the configuration based on this model. Its superclass will take care for automatic reloading the view when the model is set
 
-It must include `required init()`, so `AWBasicCell`, which owns the presenter, could automatically initial it, without involving the subclass
+It must include `required init()`, so `ACBasicCell`, which owns the presenter, could automatically initial it, without involving the subclass
 ```swift
-class SomeCellPresenter: AWBasePresenter<SomeModel> {
+class SomeCellPresenter: ACBasePresenter<SomeModel> {
     required init() {}
 }
 ```
 
 ### The cell
 
-Create a subclass of `AWBasicCell`, with a generic type as your presenter. In this case - `SomeCellPresenter`.
+Create a subclass of `ACBasicCell`, with a generic type as your presenter. In this case - `SomeCellPresenter`.
 
 ```swift
-class SomeCell: AWBasicCell<SomeCellPresenter> {
+class SomeCell: ACBasicCell<SomeCellPresenter> {
     override func configureCell() {
         // Do some configuration for your cell
     }
@@ -95,13 +95,13 @@ func modelForIndexPath(indexPath: NSIndexPath) -> Any?
 Call register method at your `AutoCellFactory` instance:
 
 ```swift
-public func register(tableView tableView: UITableView, cellsAndModels: [TVCFactoryRegistrationType])
+public func register(tableView tableView: UITableView, cellsAndModels: [AutoCellFactoryRegistrationType])
 ```
 
-Pass the tableView, and an array of `ACFactoryRegistrationType`
+Pass the tableView, and an array of `AutoCellFactoryRegistrationType`
 
 ```swift
-public typealias ACFactoryRegistrationType = (cellType: AWBasicCellPresenterHolder.Type, modelType: Any.Type)
+public typealias AutoCellFactoryRegistrationType = (cellType: ACBasicCellPresenterHolder.Type, modelType: Any.Type)
 ```
 
 This way the factory knows which model belongs to each cell, for example:
